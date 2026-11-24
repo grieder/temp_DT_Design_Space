@@ -1,5 +1,5 @@
 {
- "version": "0.9",
+ "version": "0.10",
  "statuses": {
   "anchor": "Anchor (in the manuscript)",
   "reference": "Reference anchor (skill calibration, not in the manuscript)",
@@ -85,17 +85,17 @@
     "Surrogate",
     "Faithful Mirror"
    ],
-   "description": "What is the forward map made of?",
+   "description": "How much physics does the forward map carry? The axis separates physically grounded models from purely descriptive ones, not first-principles models from learned ones.",
    "levels": [
     {
      "value": "0",
      "label": "Surrogate",
-     "text": "fast data-driven or statistical approximator (discrete-event simulation, pure ML or GP emulator); no explicit first-principles physics in the forward map."
+     "text": "purely descriptive: fast data-driven or statistical approximator with no physical structure or constraint in the forward map (discrete-event simulation, pure ML or GP emulator)."
     },
     {
      "value": "1",
      "label": "Hybrid",
-     "text": "reduced-physics or coarse-grained model with learned components, or a physics engine with approximate kinetics."
+     "text": "physically grounded: the physics enters through structure, constraints, or reduced models, such as a reduced-physics or coarse-grained model with learned components, a physics-informed or physically constrained data-driven model, or a physics engine with approximate kinetics."
     },
     {
      "value": "2",
@@ -129,7 +129,7 @@
     "Digital",
     "Physical"
    ],
-   "description": "Once the twin exists, which side, digital or physical, is the bottleneck per iteration (or per use, R6)?",
+   "description": "Is the digital or the physical side the costly one, per iteration (or per use, R7), once the twin exists?",
    "levels": [
     {
      "value": "−2",
@@ -171,8 +171,8 @@
     "0",
     "9"
    ],
-   "note": "log10 of parameters fitted to data from the system's own campaign (measured or computed)",
-   "description": "N is the number of model parameters fitted or fine-tuned to data from the system's own campaign, measured or computed (R7). N = 0 scores 0. Pretrained weights, parameters fitted to literature or community data, hand-set constants, and first-principles quantities are excluded.",
+   "note": "log10 of parameters fitted to the system's own data",
+   "description": "N is the number of parameters in the twin's forward and inverse models (R1) fitted or fine-tuned to the system's own data (R8). Because log10 is undefined at N = 0, a twin with no parameters fitted to its own data (a purely first-principles model, or one that reuses pretrained weights unchanged) is assigned the score 0, as is a twin with N = 1. Pretrained weights, parameters fitted to literature or community data, hand-set constants, and first-principles quantities are excluded.",
    "levels": [
     {
      "value": "0–1",
@@ -314,7 +314,7 @@
     "1": 1.0,
     "2": 1.7,
     "3": 1.5,
-    "4": 0.8,
+    "4": 0.0,
     "5": 2.0,
     "6": 1.0
    }
@@ -356,7 +356,7 @@
     "1": 1.3,
     "2": 0.9,
     "3": 1.8,
-    "4": 7.3,
+    "4": 0.0,
     "5": 2.3,
     "6": 1.7
    }
@@ -370,7 +370,7 @@
     "1": 0.0,
     "2": 1.4,
     "3": -1.6,
-    "4": 5.0,
+    "4": 0.0,
     "5": 2.0,
     "6": 1.8
    }
@@ -426,7 +426,7 @@
     "1": 1.0,
     "2": 1.3,
     "3": 0.8,
-    "4": 1.3,
+    "4": 0.0,
     "5": 2.5,
     "6": 1.2
    }
@@ -524,7 +524,7 @@
     "1": 0.0,
     "2": 1.3,
     "3": 1.5,
-    "4": 4.1,
+    "4": 1.0,
     "5": 3.0,
     "6": 0.1
    }

@@ -8,7 +8,7 @@ description: Scores a research paper on the six-axis digital twin design rubric 
 Score one paper on the six rubric axes, with evidence for every score, and produce a score file that can be plotted and submitted to the community landscape.
 
 ## What to read
-- `references/rubric.md` (current version online: https://github.com/grieder/temp_DT_Design_Space/blob/main/digital-twin-scorer/references/rubric.md): the axes, anchor levels, basis codes, and decision rules R1–R9. **Always read it in full before scoring.**
+- `references/rubric.md` (current version online: https://github.com/grieder/temp_DT_Design_Space/blob/main/digital-twin-scorer/references/rubric.md): the axes, anchor levels, basis codes, and decision rules R1–R10. **Always read it in full before scoring.**
 - `references/anchors_rationales.md`: 17 human-reviewed anchor systems, each with six scores and rationales. Use it to calibrate: for every axis, find the anchors closest to the paper and score relative to them.
 - `assets/anchors.json`: the same scores in machine-readable form (used by the scripts).
 
@@ -22,16 +22,17 @@ For each axis, find the passages that decide the score and note their location (
 - **Coupling (1):** what is the physical counterpart, and is it one live instance? Does data flow automatically, in which directions, and does a person transfer anything between the sides? Was the "experiment" real, archival, or simulated?
 - **Fidelity (2):** what computes the forward prediction: first-principles physics, a reduced physical model, or a data-driven approximator?
 - **Cost side (3):** per iteration (or per use), which takes longer or costs more, the model evaluation or the physical measurement?
-- **Model dimensionality (4):** which parameters are fitted or fine-tuned to data from this campaign (measured or computed), and how many? Count from the architecture when possible.
+- **Model dimensionality (4):** which parameters of the forward and inverse models are fitted or fine-tuned to data from this system (excluding synthetic or emulated data), and how many? Count from the architecture when possible.
 - **VVUQ (5):** is the model validated against data it was not fitted to? Is predictive uncertainty quantified, propagated, or checked for calibration? Is there a credibility assessment?
 - **Autonomy (6):** who decides the next step and who interprets results, over how many iterations?
 
 ### 3. Apply the decision rules
 Check every rule in `references/rubric.md` against the paper before assigning scores. The rules most often missed:
-- **R3, demonstrated not designed:** score what the paper actually ran. A loop shown only against simulated data is not a live loop, however it is designed.
-- **R1 and R2, coupling caps:** a person transferring data on the decision timescale, or a loop over a sequence of new samples, caps coupling at 1.5.
-- **R4, no virtual model:** a heuristic or LLM planner without a predictive model of the system scores 0 on Axes 1, 2 and 4. Say clearly that this makes it an autonomous lab, not a digital twin.
-- **R7, own data:** pretrained weights and literature fits don't count on Axis 4; computed data generated in the authors' own campaign does.
+- **R4, demonstrated not designed:** score what the paper actually ran. A loop shown only against simulated data is not a live loop, however it is designed.
+- **R2 and R3, coupling caps:** a person transferring data on the decision timescale, or a loop over a sequence of new samples, caps coupling at 1.5.
+- **R5, no virtual model:** a heuristic or LLM planner without a predictive model of the system scores 0 on Axes 1, 2 and 4. Say clearly that this makes it an autonomous lab, not a digital twin.
+- **R1, model scope:** only the twin's forward and inverse models count; planner, perception, and analysis models (LLM agents, pose-estimation or diffraction-classification networks) are noted and excluded.
+- **R8, own data:** pretrained weights, literature and community data, and synthetic or emulated data (including simulations and DFT sets generated for the work) don't count on Axis 4; only data from the system's own physical counterpart or campaign does.
 
 ### 4. Score against the anchors
 For each axis, name the one or two anchors nearest to the paper and explain whether it sits above, below, or level with them. Assign the score to one decimal place, with a basis code:
@@ -49,7 +50,7 @@ If any axis can't be scored from the paper, ask the user, in **one** message lis
 Give the user, in this order:
 1. A short table: axis, score, basis, one-sentence reason, nearest anchors.
 2. Any judgment calls a reviewer might dispute, and which rule decided them.
-3. If R4 applies, state that the system is an autonomous laboratory rather than a digital twin.
+3. If R5 applies, state that the system is an autonomous laboratory rather than a digital twin.
 4. The score file (below), saved as `<short-name>_scores.json`. Run `python scripts/validate_score.py <file> --check-doi` on it (the flag confirms at doi.org that the DOI is registered; offline, it only warns) and fix any errors before sharing.
 5. Optionally, a map placing the system among the anchors:
    `python scripts/plot_landscape.py --include-reference --new <file> --out <short-name>_map`
@@ -69,7 +70,7 @@ Then tell the user how to share it: load the score file on the landscape website
   "evidence": {
     "1": {"basis": "E", "location": "Sec. 2.3, Fig. 1",
           "rationale": "One-sentence reason, citing the deciding fact.",
-          "rules": ["R3"], "nearest_anchors": ["DTCS", "C³"]}
+          "rules": ["R4"], "nearest_anchors": ["DTCS", "C³"]}
   },
   "questions": []
 }
@@ -84,4 +85,4 @@ Then tell the user how to share it: load the score file on the landscape website
 - **Axis 3 is about running cost only.** Library generation and model training are one-time costs and are not scored.
 - **VVUQ 3 or above is rare:** among the anchors, only VDMN reaches it. Require both validation and propagated or calibrated uncertainty before scoring 3.
 - **High coupling is rare too:** only Bayesian Conavigation reaches 2.0. A tight, fully automated loop around a data-only model scores high on Axis 1 but low on Axis 2 (see Liu 2022); report that combination plainly.
-- **Self-assessments:** when the user is an author, score what the paper shows, not what the user says the system can do. Explain any gap kindly, citing R3.
+- **Self-assessments:** when the user is an author, score what the paper shows, not what the user says the system can do. Explain any gap kindly, citing R4.

@@ -71,7 +71,7 @@ def clean(obj, data, check_doi):
         if obj.get("no_virtual_model"):
             for a in ("1", "2", "4"):
                 if out.get(a, 0) != 0:
-                    errs.append(f"R4: no_virtual_model is true but axis {a} is not 0")
+                    errs.append(f"R5: no_virtual_model is true but axis {a} is not 0")
     if errs:
         return None, errs
     rec = {"name": name.strip(), "ref": ref.strip(), "doi": doi.strip(),
