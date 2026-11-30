@@ -105,7 +105,7 @@
    ]
   },
   "3": {
-   "name": "High Cost (Digital or Physical)",
+   "name": "Cost Side (Is Digital or Physical side more costly)",
    "short": "Cost Side",
    "label": "Cost Side",
    "min": -2,
