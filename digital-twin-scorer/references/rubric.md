@@ -1,6 +1,6 @@
 # Digital Twin Design Rubric (v0.10)
 
-Source: Grieder & Qian, "What Makes a Digital Twin?", Appendix A. Six axes; rules R1–R10.
+Source: Grieder et al., "What Makes a Digital Twin?", Appendix A. Six axes; rules R1–R10.
 
 ## Background: the four criteria of a digital twin
 1. A specific, live physical counterpart being monitored, not a general class of systems.
@@ -34,7 +34,7 @@ How much physics does the forward map carry? The axis separates physically groun
 - **1, Hybrid (physically grounded):** the physics enters through structure, constraints, or reduced models, such as a reduced-physics or coarse-grained model with learned components, a physics-informed or physically constrained data-driven model, or a physics engine with approximate kinetics.
 - **2, Faithful mirror:** first-principles or ab initio forward calculation (DFT, resolved electrochemical–thermal PDEs, mechanistic CRN) meant to reproduce the physics and not just the observable.
 
-### 3. Cost side, −2 to +2 (diverging)
+### 3. High Cost (Digital or Physical), −2 to +2 (diverging; the cost-side axis)
 Is the digital or the physical side the costly one, per iteration (or per use, R7), once the twin exists?
 - **−2:** digital side dominates; each evaluation is an expensive simulation, and the physical measurement is cheap or absent.
 - **−1:** digital-leaning.
