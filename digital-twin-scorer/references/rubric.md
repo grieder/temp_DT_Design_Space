@@ -8,12 +8,12 @@ Source: Grieder et al., "What Makes a Digital Twin?", Appendix A. Six axes; rule
 3. Continuous updating as the physical system evolves.
 4. Genuine predictive capability that informs a real decision.
 
-Axis 1 is the graded form of these criteria. Whether the forward model is physically grounded is read from Axis 2. Automation of data flow (Axis 1) and autonomy of decisions (Axis 6) are scored separately.
+Axis 1 is the graded form of these criteria. Its scores 0, 1, and 2 correspond to Kritzinger's Digital Model, Digital Shadow, and Digital Twin, and a score of 2 corresponds to meeting the four criteria. Whether the forward model is physically grounded is read from Axis 2. Automation of data flow (Axis 1) and autonomy of decisions (Axis 6) are scored separately.
 
 The axes are diagnostic dimensions and not components of a weighted quality score: they are not summed or ranked, and a low score on one axis marks a different design choice and not a deficiency.
 
 ## Scores and basis codes
-- Scores are given to one decimal place. The levels below are anchors; a system between two anchors receives an intermediate value.
+- Scores are given to one decimal place. The levels below are reference points; a system between two of them receives an intermediate value.
 - Every score carries a basis:
   - **E (explicit):** the source states the evidence.
   - **I (inferred):** follows from the technique or system type.
